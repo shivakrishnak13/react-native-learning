@@ -2,35 +2,42 @@ import { useFocusEffect } from "@react-navigation/native";
 import React, { useState } from "react";
 import { Image, ScrollView, Text, View } from "react-native";
 import { fetchProducts } from "../services/productApi";
+import { useQuery } from "@tanstack/react-query";
+import { ProductType } from "../types/products";
 
 export default function ProductsListScreen() {
 
-    const [loader, setLoader] = useState<boolean>(true);
-    const [products, setProducts] = useState<any>(null);
+    // const [loader, setLoader] = useState<boolean>(true);
+    // const [products, setProducts] = useState<any>(null);
 
-    const getProducts = async () => {
-        try {
-            const res = await fetchProducts();
-            console.log(res)
-            setProducts(res)
-            setLoader(false)
-        } catch (error) {
-            console.log(error)
-        }
-    }
+    // const getProducts = async () => {
+    //     try {
+    //         const res = await fetchProducts();
+    //         console.log(res)
+    //         setProducts(res)
+    //         setLoader(false)
+    //     } catch (error) {
+    //         console.log(error)
+    //     }
+    // }
 
-    useFocusEffect(
-        React.useCallback(() => {
-            getProducts()
-        }, [])
-    )
+    // useFocusEffect(
+    //     React.useCallback(() => {
+    //         getProducts()
+    //     }, [])
+    // )
+
+    const { isLoading, data } = useQuery<ProductType[]>({
+        queryKey: ['products'],
+        queryFn: fetchProducts, 
+    })
 
 
     return <ScrollView>
 
         {
-            loader ? <Text>Loading...</Text> : (
-                products?.map((product) => {
+            isLoading ? <Text>Loading...</Text> : (
+                data?.map((product) => {
                     return (
                         <View key={product.id}>
                             <Image source={{ uri: product.image }} style={{ width: 200, height: 200 }} />
