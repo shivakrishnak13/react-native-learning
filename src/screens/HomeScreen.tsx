@@ -6,6 +6,8 @@ type RootStackParamList = {
   Home: undefined;
   Product: { id: number; name: string };
   Counter: undefined;
+  Cart: undefined;
+  ProductList: undefined;
 };
 
 type NavigationProps = NativeStackNavigationProp<RootStackParamList, "Home">
@@ -26,6 +28,8 @@ export default function HomeScreen() {
         <ScrollView>
 
             <Button title="Counter" onPress={() => navigation.navigate('Counter')} />
+            <Button title="Cart" onPress={() => navigation.navigate('Cart')} />
+            <Button title="Products list" onPress={() => navigation.navigate('ProductList')} />
             {
                 products.map((product) => {
                     return (
