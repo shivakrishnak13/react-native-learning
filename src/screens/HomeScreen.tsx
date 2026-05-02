@@ -4,11 +4,12 @@ import { Button, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "re
 import LoginScreen from "./LoginScreen";
 
 type RootStackParamList = {
-  Home: undefined;
-  Product: { id: number; name: string };
-  Counter: undefined;
-  Cart: undefined;
-  ProductList: undefined;
+    Home: undefined;
+    Product: { id: number; name: string };
+    Counter: undefined;
+    Cart: undefined;
+    ProductList: undefined;
+    Camera: undefined;
 };
 
 type NavigationProps = NativeStackNavigationProp<RootStackParamList, "Home">
@@ -28,9 +29,13 @@ export default function HomeScreen() {
     return (
         <ScrollView>
             <LoginScreen />
-            <Button title="Counter" onPress={() => navigation.navigate('Counter')} />
-            <Button title="Cart" onPress={() => navigation.navigate('Cart')} />
-            <Button title="Products list" onPress={() => navigation.navigate('ProductList')} />
+            <View>
+                <Button title="Counter" onPress={() => navigation.navigate('Counter')} />
+                <Button title="Cart" onPress={() => navigation.navigate('Cart')} />
+                <Button title="Products list" onPress={() => navigation.navigate('ProductList')} />
+                <Button title="Camera" onPress={() => navigation.navigate('Camera')} />
+            </View>
+
             {
                 products.map((product) => {
                     return (
@@ -38,7 +43,7 @@ export default function HomeScreen() {
                             <Text>{product.id}</Text>
                             <Text style={styles.title} >{product.name}</Text>
                             <TouchableOpacity style={styles.btn} onPress={() => navigation.navigate('Product', product)}>
-                                <Text style={{ color: 'white'}}>Go to Product</Text>
+                                <Text style={{ color: 'white' }}>Go to Product</Text>
                             </TouchableOpacity>
                         </View>
                     )
