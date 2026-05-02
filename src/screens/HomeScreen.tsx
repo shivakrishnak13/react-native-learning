@@ -10,6 +10,7 @@ type RootStackParamList = {
     Cart: undefined;
     ProductList: undefined;
     Camera: undefined;
+    Image: undefined;
 };
 
 type NavigationProps = NativeStackNavigationProp<RootStackParamList, "Home">
@@ -34,6 +35,7 @@ export default function HomeScreen() {
                 <Button title="Cart" onPress={() => navigation.navigate('Cart')} />
                 <Button title="Products list" onPress={() => navigation.navigate('ProductList')} />
                 <Button title="Camera" onPress={() => navigation.navigate('Camera')} />
+                <Button title="Image" onPress={() => navigation.navigate('Image')} />
             </View>
 
             {
