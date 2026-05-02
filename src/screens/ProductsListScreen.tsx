@@ -1,6 +1,6 @@
 import { useFocusEffect } from "@react-navigation/native";
 import React, { useState } from "react";
-import { Image, ScrollView, Text, View } from "react-native";
+import { Button, FlatList, Image, ScrollView, Text, View } from "react-native";
 import { fetchProducts } from "../services/productApi";
 import { useQuery } from "@tanstack/react-query";
 import { ProductType } from "../types/products";
@@ -27,27 +27,32 @@ export default function ProductsListScreen() {
     //     }, [])
     // )
 
-    const { isLoading, data } = useQuery<ProductType[]>({
+    const { isLoading, data, error, refetch } = useQuery<ProductType[]>({
         queryKey: ['products'],
-        queryFn: fetchProducts, 
+        queryFn: fetchProducts,
     })
 
+    if (isLoading) return <View><Text>Loading Products...</Text></View>
+    if (error) return (
+        <View>
+            <Text>Failed to load products</Text>
+            <Button title="Retry" onPress={() => refetch()} />
+        </View>
+    )
+    if (data?.length === 0) return <View><Text>No products available</Text></View>
 
     return <ScrollView>
-
         {
-            isLoading ? <Text>Loading...</Text> : (
-                data?.map((product) => {
-                    return (
-                        <View key={product.id}>
-                            <Image source={{ uri: product.image }} style={{ width: 200, height: 200 }} />
-                            <Text>{product.title}</Text>
-                            <Text>${product.price}</Text>
-                            <Text>Description: {product.description}</Text>
-                        </View>
-                    )
-                })
-            )
+            data?.map((product) => {
+                return (
+                    <View key={product.id}>
+                        <Image source={{ uri: product.image }} style={{ width: 200, height: 200 }} />
+                        <Text>{product.title}</Text>
+                        <Text>${product.price}</Text>
+                        <Text>Description: {product.description}</Text>
+                    </View>
+                )
+            })
         }
     </ScrollView>
 }
