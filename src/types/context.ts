@@ -1,5 +1,5 @@
 export type AuthContextType = {
-  user: string;
+  user: string | null;
   login: (name: string) => void;
   logout: () => void;
 };

@@ -1,6 +1,7 @@
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Button, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import LoginScreen from "./LoginScreen";
 
 type RootStackParamList = {
   Home: undefined;
@@ -26,7 +27,7 @@ export default function HomeScreen() {
 
     return (
         <ScrollView>
-
+            <LoginScreen />
             <Button title="Counter" onPress={() => navigation.navigate('Counter')} />
             <Button title="Cart" onPress={() => navigation.navigate('Cart')} />
             <Button title="Products list" onPress={() => navigation.navigate('ProductList')} />

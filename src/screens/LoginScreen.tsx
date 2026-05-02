@@ -9,13 +9,14 @@ export default function LoginScreen() {
     if (!context) throw new Error('Something wrong with Auth Context');
     const { user, login, logout } = context; 
     const [ value, setValue ] = useState<string>('');
+    console.log(user)
 
     return (
         <View>
             
             { user? <Text>User: {user}</Text> : <TextInput value={value} onChangeText={setValue} />}
-            <Button title="Login" onPress={() => login(value)} />
-            <Button title="Logout" onPress={logout} />
+            { user? <Button title="Logout" onPress={logout} /> : <Button title="Login" onPress={() => login(value)} />}
+
         </View>
     )
 }
